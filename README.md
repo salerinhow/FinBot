@@ -1,17 +1,15 @@
 # FinBot
 
-O FinBot é uma API de assistente financeiro inteligente desenvolvida com Java 21, Spring Boot e Spring AI. O projeto explora a integração de inteligência artificial generativa ao gerenciamento de transações financeiras, utilizando o modelo Qwen 3 por meio do Ollama.
+O FinBot é uma API de assistente financeiro inteligente desenvolvida com Java 21, Spring Boot e Spring AI. O projeto integra inteligência artificial generativa ao gerenciamento de transações financeiras, utilizando o modelo Qwen 3 por meio do Ollama.
 
-A aplicação permite interagir com um assistente financeiro por meio de mensagens de texto e comandos de voz, interpretar solicitações em linguagem natural, executar operações financeiras utilizando Tool Calling e gerar respostas em áudio.
+A aplicação permite interagir por texto e voz, interpretar solicitações em linguagem natural, executar operações financeiras com Tool Calling e gerar respostas em áudio.
 
 ## Requisitos
 
-Para executar o projeto, é necessário ter instalado:
-
 - **JDK 21** ou superior.
 - **Apache Maven** ou Maven Wrapper.
-- **Ollama**, para execução local do modelo de inteligência artificial.
-- **Qwen 3 (4B)**, modelo utilizado pelo assistente.
+- **Ollama** instalado.
+- **Qwen 3 (4B)**.
 
 ## Configuração
 
@@ -22,17 +20,15 @@ git clone https://github.com/salerinhow/FinBot.git
 cd FinBot
 ```
 
-Baixe o modelo utilizado pelo projeto:
+Baixe o modelo:
 
 ```bash
 ollama pull qwen3:4b
 ```
 
-Certifique-se de que o Ollama esteja em execução e que o modelo tenha sido baixado corretamente.
+Certifique-se de que o Ollama esteja em execução.
 
 ## Execução
-
-Com o ambiente configurado, execute a aplicação utilizando o Maven Wrapper.
 
 **Windows:**
 
@@ -46,19 +42,13 @@ Com o ambiente configurado, execute a aplicação utilizando o Maven Wrapper.
 ./mvnw spring-boot:run
 ```
 
-Após a inicialização, a API estará disponível em:
-
-```text
-http://localhost:8080
-```
-
 ## Endpoints
 
 ### Assistente de IA
 
 **POST `/ai/chat`**
 
-Permite enviar mensagens ao assistente financeiro e receber respostas geradas pelo modelo de inteligência artificial.
+Envia mensagens ao assistente e recebe respostas geradas pela IA.
 
 Exemplo de requisição:
 
@@ -72,25 +62,22 @@ Exemplo de requisição:
 
 **POST `/transactions`**
 
-Permite cadastrar uma nova transação financeira, incluindo receitas e despesas.
+Cadastra receitas e despesas.
 
 **GET `/transactions`**
 
-Retorna as transações financeiras cadastradas.
+Consulta as transações cadastradas.
 
 ## Integração com inteligência artificial
 
 ### Spring AI
-
-Utilizado para integrar o modelo de linguagem à aplicação Java por meio do ChatClient. Também permite a utilização de Tool Calling, possibilitando que a inteligência artificial acione ferramentas implementadas em Java para executar operações financeiras.
+Integra o modelo de linguagem à aplicação Java por meio do ChatClient e permite executar operações financeiras utilizando Tool Calling.
 
 ### Ollama
-
-Responsável pela execução local do modelo de inteligência artificial, permitindo que a aplicação utilize recursos de IA por meio de um serviço local.
+Executa localmente o modelo de inteligência artificial.
 
 ### Qwen 3
-
-Modelo de linguagem utilizado pelo FinBot para interpretar mensagens, compreender solicitações em linguagem natural e gerar respostas em português brasileiro.
+Modelo utilizado para interpretar solicitações em linguagem natural e gerar respostas em português brasileiro.
 
 ## Estrutura do projeto
 
@@ -118,8 +105,8 @@ FinBot/
 
 ## Desenvolvimento
 
-O FinBot foi desenvolvido utilizando Java 21 e Spring Boot, explorando conceitos de desenvolvimento de APIs REST, arquitetura em camadas, injeção de dependências e integração com inteligência artificial generativa.
+Desenvolvido com Java 21 e Spring Boot, o FinBot aplica conceitos de APIs REST, arquitetura em camadas, injeção de dependências e inteligência artificial generativa.
 
-O projeto também utiliza recursos de processamento de linguagem natural, reconhecimento de voz, síntese de voz e Tool Calling, conectando as capacidades do modelo de IA às funcionalidades financeiras implementadas na aplicação.
+O projeto integra processamento de linguagem natural, reconhecimento de voz, síntese de voz e Tool Calling para conectar a IA às operações financeiras.
 
-Desenvolvido como projeto de estudo durante o Bootcamp Java com IA da DIO.
+Desenvolvido como projeto de estudo durante o **Bootcamp Java com IA da DIO**.
