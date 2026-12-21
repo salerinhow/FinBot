@@ -109,4 +109,4 @@ Desenvolvido com Java 21 e Spring Boot, o FinBot aplica conceitos de APIs REST, 
 
 O projeto integra processamento de linguagem natural, reconhecimento de voz, síntese de voz e Tool Calling para conectar a IA às operações financeiras.
 
-Desenvolvido como projeto de estudo durante o **Bootcamp Java com IA da DIO**.
+
