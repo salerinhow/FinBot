@@ -2,11 +2,16 @@
 
 O FinBot é uma API de assistente financeiro inteligente desenvolvida com Java 21, Spring Boot e Spring AI. O projeto explora a integração de inteligência artificial generativa ao gerenciamento de transações financeiras, utilizando o modelo Qwen 3 por meio do Ollama.
 
+A aplicação permite interagir com um assistente financeiro por meio de mensagens de texto e comandos de voz, interpretar solicitações em linguagem natural, executar operações financeiras utilizando Tool Calling e gerar respostas em áudio.
+
 ## Requisitos
 
-- JDK 21
-- Apache Maven (ou Maven Wrapper)
-- Ollama
+Para executar o projeto, é necessário ter instalado:
+
+- **JDK 21** ou superior.
+- **Apache Maven** ou Maven Wrapper.
+- **Ollama**, para execução local do modelo de inteligência artificial.
+- **Qwen 3 (4B)**, modelo utilizado pelo assistente.
 
 ## Configuração
 
@@ -17,37 +22,43 @@ git clone https://github.com/salerinhow/FinBot.git
 cd FinBot
 ```
 
-Baixe o modelo utilizado pela aplicação:
+Baixe o modelo utilizado pelo projeto:
 
 ```bash
 ollama pull qwen3:4b
 ```
 
-Certifique-se de que o Ollama esteja instalado e em execução antes de iniciar a aplicação.
+Certifique-se de que o Ollama esteja em execução e que o modelo tenha sido baixado corretamente.
 
 ## Execução
 
-Execute a aplicação utilizando o Maven Wrapper.
+Com o ambiente configurado, execute a aplicação utilizando o Maven Wrapper.
 
-No Windows:
+**Windows:**
 
-```powershell
+```bash
 .\mvnw.cmd spring-boot:run
 ```
 
-No Linux ou macOS:
+**Linux ou macOS:**
 
 ```bash
 ./mvnw spring-boot:run
+```
+
+Após a inicialização, a API estará disponível em:
+
+```text
+http://localhost:8080
 ```
 
 ## Endpoints
 
 ### Assistente de IA
 
-`POST /ai/chat`
+**POST `/ai/chat`**
 
-Recebe mensagens em texto e retorna respostas geradas pelo modelo de inteligência artificial.
+Permite enviar mensagens ao assistente financeiro e receber respostas geradas pelo modelo de inteligência artificial.
 
 Exemplo de requisição:
 
@@ -59,53 +70,56 @@ Exemplo de requisição:
 
 ### Transações financeiras
 
-`POST /transactions`
+**POST `/transactions`**
 
-Realiza o cadastro de uma transação financeira.
+Permite cadastrar uma nova transação financeira, incluindo receitas e despesas.
 
-`GET /transactions`
+**GET `/transactions`**
 
-Retorna as transações cadastradas na aplicação.
+Retorna as transações financeiras cadastradas.
 
 ## Integração com inteligência artificial
 
 ### Spring AI
 
-Utilizado para integrar o modelo de linguagem à aplicação por meio do `ChatClient`, permitindo o processamento de mensagens e a geração de respostas.
+Utilizado para integrar o modelo de linguagem à aplicação Java por meio do ChatClient. Também permite a utilização de Tool Calling, possibilitando que a inteligência artificial acione ferramentas implementadas em Java para executar operações financeiras.
 
 ### Ollama
 
-Responsável pela execução local do modelo de linguagem, dispensando a utilização de serviços externos de IA.
+Responsável pela execução local do modelo de inteligência artificial, permitindo que a aplicação utilize recursos de IA por meio de um serviço local.
 
 ### Qwen 3
 
-Modelo de linguagem utilizado para interpretar mensagens e gerar respostas em português brasileiro.
+Modelo de linguagem utilizado pelo FinBot para interpretar mensagens, compreender solicitações em linguagem natural e gerar respostas em português brasileiro.
 
 ## Estrutura do projeto
 
 ```text
-src/main/java/br/com/finbot/
-├── FinbotApplication.java
-├── config/
-│   └── AiConfig.java
-├── controller/
-│   ├── AiController.java
-│   └── TransactionController.java
-├── dto/
-│   ├── ChatRequest.java
-│   └── ChatResponse.java
-├── model/
-│   ├── Transaction.java
-│   └── TransactionType.java
-├── repository/
-│   └── TransactionRepository.java
-└── service/
-    ├── AiService.java
-    └── TransactionService.java
+FinBot/
+├── src/
+│   ├── main/
+│   │   ├── java/br/com/finbot/
+│   │   │   ├── config/
+│   │   │   ├── controller/
+│   │   │   ├── dto/
+│   │   │   ├── model/
+│   │   │   ├── repository/
+│   │   │   ├── service/
+│   │   │   └── tools/
+│   │   └── resources/
+│   │       └── application.properties
+│   └── test/
+├── .mvn/
+├── mvnw
+├── mvnw.cmd
+├── pom.xml
+└── README.md
 ```
 
 ## Desenvolvimento
 
-Projeto desenvolvido como parte do Bootcamp Java com IA, da DIO, com o objetivo de explorar a integração entre aplicações Java, Spring Boot e inteligência artificial generativa.
+O FinBot foi desenvolvido utilizando Java 21 e Spring Boot, explorando conceitos de desenvolvimento de APIs REST, arquitetura em camadas, injeção de dependências e integração com inteligência artificial generativa.
 
-A implementação utiliza arquitetura em camadas, injeção de dependências, endpoints REST e integração com modelos de linguagem executados localmente.
+O projeto também utiliza recursos de processamento de linguagem natural, reconhecimento de voz, síntese de voz e Tool Calling, conectando as capacidades do modelo de IA às funcionalidades financeiras implementadas na aplicação.
+
+Desenvolvido como projeto de estudo durante o Bootcamp Java com IA da DIO.
